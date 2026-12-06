@@ -54,7 +54,7 @@ document.addEventListener('pointerout', event => {
 });
 window.addEventListener('blur', () => meshBackdrop.classList.remove('mesh-active'));
 
-document.querySelectorAll('.inline-detail').forEach(detail => {
+document.querySelectorAll('#profil .inline-detail').forEach(detail => {
   detail.addEventListener('toggle', () => {
     if (!detail.open) return;
     detail.closest('.screen').querySelectorAll('.inline-detail[open]').forEach(other => {
@@ -62,3 +62,16 @@ document.querySelectorAll('.inline-detail').forEach(detail => {
     });
   });
 });
+
+// Téléphone : la barre de contact apparaît après l'accueil et se retire quand la section de contact est à l'écran.
+(function () {
+  const contact = document.querySelector('#contact');
+  let contactVisible = false;
+  function majBarre() { document.body.classList.toggle('barre-visible', window.scrollY >= window.innerHeight * .55 && !contactVisible); }
+  window.addEventListener('scroll', majBarre, { passive: true });
+  window.addEventListener('resize', majBarre);
+  if (contact && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entrees => { entrees.forEach(e => { contactVisible = e.isIntersecting; }); majBarre(); }, { threshold: .15 }).observe(contact);
+  }
+  majBarre();
+})();
