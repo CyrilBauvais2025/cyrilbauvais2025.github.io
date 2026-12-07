@@ -75,3 +75,33 @@ document.querySelectorAll('#profil .inline-detail').forEach(detail => {
   }
   majBarre();
 })();
+
+// Section 05 : « Technologies & méthodes » s'ouvre en bulle au survol de la souris.
+// Au doigt ou au clavier, le <details> s'ouvre et se ferme comme avant ; Échap ou un clic ailleurs le ferme.
+(function () {
+  const bulle = document.querySelector('#profil .profile-tech');
+  if (!bulle) return;
+  const titre = bulle.querySelector('summary');
+  let delai = 0;
+  function fermer() { clearTimeout(delai); bulle.open = false; delete bulle.dataset.survol; }
+  bulle.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(delai);
+    if (!bulle.open) { bulle.open = true; bulle.dataset.survol = '1'; }
+  });
+  bulle.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse' || !bulle.dataset.survol) return;
+    delai = setTimeout(fermer, 180);
+  });
+  // Un clic sur le titre pendant le survol garde la bulle ouverte au lieu de la refermer
+  titre.addEventListener('click', event => {
+    if (bulle.dataset.survol) { event.preventDefault(); delete bulle.dataset.survol; }
+  });
+  document.addEventListener('click', event => { if (bulle.open && !bulle.contains(event.target)) fermer(); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !bulle.open) return;
+    const dedans = bulle.contains(document.activeElement);
+    fermer();
+    if (dedans) titre.focus();
+  });
+})();

@@ -431,3 +431,25 @@ h1, h2 { text-wrap: balance; }
   /* Sur téléphone, le buste repose sur un filet, comme les autres blocs de la page */
   #profil .profile-portrait { height: 170px; border-bottom: 1px solid var(--line); }
 }
+
+/* Bulle Technologies & méthodes du 2026-12-07 */
+/* Le titre ne prend que sa largeur : la zone de survol est le titre, pas toute la ligne */
+#profil .profile-tech { position: relative; display: block; width: fit-content; max-width: 100%; }
+#profil .profile-tech > summary { display: flex; width: auto; gap: 10px; min-height: 44px; padding: 8px 0; }
+#profil .profile-tech > summary:hover { background: none; }
+/* La liste sort du flux : elle se pose au-dessus du titre, par-dessus le texte, sans changer la hauteur de la page */
+#profil .profile-tech > .inline-detail-body {
+  position: absolute; z-index: 20; left: 0; bottom: 100%;
+  width: min(570px, calc(100vw - 2 * var(--left)));
+  padding: 18px 20px 20px;
+  background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 16px 36px rgba(25,26,27,.16);
+}
+/* Ordinateur et tablette : la bulle ne dépasse pas la colonne de texte, pour ne pas toucher le portrait */
+@media (min-width: 761px) { #profil .profile-tech > .inline-detail-body { width: min(570px, var(--content)); } }
+#profil .profile-tech > .inline-detail-body p { font-size: 14px; line-height: 1.5; margin: 0 0 10px; color: #383e42; }
+#profil .profile-tech > .inline-detail-body p:last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #profil .profile-tech[open] > .inline-detail-body { animation: bulle-tech .16s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes bulle-tech { from { opacity: 0; transform: translateY(4px); } }
+}
