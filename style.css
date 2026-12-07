@@ -453,3 +453,25 @@ h1, h2 { text-wrap: balance; }
   #profil .profile-tech[open] > .inline-detail-body { animation: bulle-tech .16s cubic-bezier(.16, 1, .3, 1); }
   @keyframes bulle-tech { from { opacity: 0; transform: translateY(4px); } }
 }
+
+/* Version anglaise du 2026-12-07 : bascule de langue */
+.lang-switch { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; letter-spacing: .1em; white-space: nowrap; color: var(--muted); }
+.lang-switch a, .lang-switch [aria-current] { padding: 8px 2px; }
+.lang-switch a { color: var(--muted); }
+.lang-switch a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.lang-switch [aria-current] { color: var(--ink); font-weight: 700; }
+/* Ordinateur : le menu et la bascule restent groupés à droite */
+@media (min-width: 761px) { .site-header nav { margin-left: auto; } }
+/* Petite tablette : l'en-tête se resserre pour que la bascule tienne sur la ligne */
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-header { gap: 10px; }
+  .site-header nav { gap: 7px; }
+  .wordmark span { letter-spacing: .1em; }
+  .lang-switch { gap: 4px; letter-spacing: .04em; }
+}
+/* Téléphone : la bascule reste visible dans l'en-tête, entre le nom et le bouton du menu */
+@media (max-width: 760px) {
+  .lang-switch { order: 1; margin-left: auto; font-size: 13px; }
+  .lang-switch a, .lang-switch [aria-current] { padding: 12px 4px; }
+  .menu-toggle { order: 2; }
+}

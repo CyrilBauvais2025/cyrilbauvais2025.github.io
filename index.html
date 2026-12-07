@@ -6,10 +6,25 @@
   <meta name="theme-color" content="#eeeeec">
   <title>Cyril Bauvais : Direction des opérations pour la deeptech</title>
   <meta name="description" content="Direction des opérations à temps partagé pour la deeptech. Gouvernance, partenaires, financement et systèmes IA opérationnels. Cyril Bauvais.">
+  <link rel="canonical" href="https://cyril.whitebeetle.fr/">
+  <link rel="alternate" hreflang="fr" href="https://cyril.whitebeetle.fr/">
+  <link rel="alternate" hreflang="en" href="https://cyril.whitebeetle.fr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://cyril.whitebeetle.fr/">
+  <script>
+  // Première arrivée : un navigateur sans le français dans ses langues est envoyé vers la version anglaise.
+  // Pas de redirection pour les robots, ni depuis une page du site, ni après un clic sur « FR » (?lang=fr).
+  (function () { try {
+    if (/[?&]lang=fr\b/.test(location.search)) { history.replaceState(null, '', location.pathname + location.hash); return; }
+    if (/bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|linkedin/i.test(navigator.userAgent)) return;
+    if (document.referrer && new URL(document.referrer).host === location.host) return;
+    var langues = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'fr'];
+    if (!langues.some(function (l) { return /^fr\b/i.test(l); })) location.replace('en/' + location.hash);
+  } catch (e) {} })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181818'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' fill='white'%3ECB%3C/text%3E%3C/svg%3E">
   <link rel="preload" as="image" href="laboratoire-vide.jpg">
   <link rel="preload" as="image" href="mesh.webp">
-  <link rel="stylesheet" href="style.css?v=65">
+  <link rel="stylesheet" href="style.css?v=66">
   <script src="app.js?v=47" defer></script>
 </head>
 <body>
@@ -21,6 +36,7 @@
     <nav id="navigation" aria-label="Navigation principale">
       <a href="#expertises">Expertises</a><a href="#operations">IA opérations</a><a href="#laboratoire">IA laboratoire</a><a href="#formats">Collaboration</a><a href="#profil">À propos</a><a class="nav-contact" href="https://calendar.app.google/xE9YSqS28RQJyNwt6" target="_blank" rel="noopener noreferrer">Réserver une visio <span aria-hidden="true">↗</span></a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Langue"><span aria-current="true">FR</span><span aria-hidden="true">·</span><a href="en/" lang="en" hreflang="en" aria-label="English version">EN</a></div>
   </header>
   <main id="contenu">
 <section id="accueil" class="section screen hero" aria-labelledby="accueil-title"><div class="screen-body"><div class="section-index">CONSEIL &amp; DIRECTION À TEMPS PARTAGÉ</div><h1 id="accueil-title">Directeur des opérations<br>à temps partagé<br><em>pour les biotechs et&nbsp;les&nbsp;deeptechs.</em></h1><p class="hero-role">J'ai cofondé et dirigé une biotech pendant onze ans. Je construis moi-même les outils d'IA que j'installe dans votre laboratoire et dans votre direction.</p><a class="button" href="https://calendar.app.google/xE9YSqS28RQJyNwt6" target="_blank" rel="noopener noreferrer">Réserver une visio <span aria-hidden="true">↗</span></a></div><a class="screen-next" href="#expertises"><span class="screen-next-arrow" aria-hidden="true">↓</span><strong class="screen-next-label">Voir les missions</strong></a></section>
